@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thach Ngoc Thao — Data Engineering & Analytics Portfolio</title>
+  <meta
+    name="description"
+    content="Personal portfolio of Thach Ngoc Thao — Final-year Data Science student at Saigon University (SGU), focused on Data Engineering, ETL pipelines, and SQL analytics."
+  />
+  <meta property="og:title" content="Thach Ngoc Thao — Data Engineering & Analytics" />
+  <meta
+    property="og:description"
+    content="Final-year Data Science student at Saigon University (SGU) building reliable ETL pipelines, layered PostgreSQL models, and analytics workflows."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://ntthach-hub.github.io/" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("ntthach-theme");
+        var prefersLight =
+          window.matchMedia &&
+          window.matchMedia("(prefers-color-scheme: light)").matches;
+        var theme = saved || (prefersLight ? "light" : "dark");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body id="top">
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Home">
+        <span class="brand-mark" aria-hidden="true">NT</span>
+        <span class="brand-text">ntthach<span class="accent">.io</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#about" data-i18n="nav.about">About</a>
+        <a href="#skills" data-i18n="nav.skills">Toolkit</a>
+        <a href="#projects" data-i18n="nav.projects">Projects</a>
+        <a href="#contact" data-i18n="nav.contact">Connect</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button
+            type="button"
+            class="lang-btn is-active"
+            data-lang="en"
+            aria-pressed="true"
+          >
+            EN
+          </button>
+          <button
+            type="button"
+            class="lang-btn"
+            data-lang="vi"
+            aria-pressed="false"
+          >
+            VI
+          </button>
+        </div>
+
+        <button
+          type="button"
+          class="icon-btn"
+          id="theme-toggle"
+          aria-label="Toggle color theme"
+          title="Toggle color theme"
+        >
+          <svg
+            class="icon icon-sun"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path>
+            <path d="M12 20v2"></path>
+            <path d="m4.93 4.93 1.41 1.41"></path>
+            <path d="m17.66 17.66 1.41 1.41"></path>
+            <path d="M2 12h2"></path>
+            <path d="M20 12h2"></path>
+            <path d="m6.34 17.66-1.41 1.41"></path>
+            <path d="m19.07 4.93-1.41 1.41"></path>
+          </svg>
+          <svg
+            class="icon icon-moon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          class="icon-btn mobile-menu-btn"
+          id="mobile-menu-toggle"
+          aria-label="Open menu"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+        >
+          <svg
+            class="icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <line x1="4" x2="20" y1="7" y2="7"></line>
+            <line x1="4" x2="20" y1="12" y2="12"></line>
+            <line x1="4" x2="20" y1="17" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation -->
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden>
+      <div class="container mobile-nav-inner">
+        <a href="#about" data-i18n="nav.about">About</a>
+        <a href="#skills" data-i18n="nav.skills">Toolkit</a>
+        <a href="#projects" data-i18n="nav.projects">Projects</a>
+        <a href="#contact" data-i18n="nav.contact">Connect</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <div class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span data-i18n="hero.status">Ho Chi Minh City, Vietnam · Data Engineering & Analytics</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span class="hero-greeting" data-i18n="hero.greeting">Hi, I'm</span>
+            <span class="hero-name">Thach Ngoc Thao</span>
+          </h1>
+
+          <p class="hero-subtitle" data-i18n="hero.subtitle">
+            Final-year Data Science student at Saigon University (SGU). Focused on Data Engineering & Analytics — building clean, reliable ETL pipelines, layered SQL models, and reproducible workflows.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#projects" class="btn btn-primary">
+              <span data-i18n="hero.ctaProjects">View Projects</span>
+              <svg
+                class="btn-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </a>
+            <a
+              href="https://github.com/ntthach-hub"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-secondary"
+            >
+              <svg
+                class="btn-icon"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path
+                  d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"
+                />
+              </svg>
+              <span>GitHub</span>
+            </a>
+          </div>
+
+          <div class="hero-links" aria-label="Social links">
+            <a
+              href="https://www.linkedin.com/in/thao-thach-715667314/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-inline"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"
+                />
+              </svg>
+              <span>LinkedIn</span>
+            </a>
+            <span class="dot-sep" aria-hidden="true">·</span>
+            <a
+              href="https://x.com/lars25990906"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-inline"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"
+                />
+              </svg>
+              <span>@lars25990906</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Data Pipeline Architecture Card -->
+        <aside class="pipeline-card reveal" aria-label="ETL pipeline architecture overview">
+          <div class="pipeline-header">
+            <div class="window-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <span class="pipeline-filename">etl_pipeline.py</span>
+            <span class="pipeline-badge">raw → analytics</span>
+          </div>
+
+          <div class="pipeline-body">
+            <div class="dag-stage">
+              <div class="dag-node">
+                <span class="dag-index">01</span>
+                <div class="dag-content">
+                  <div class="dag-title" data-i18n="dag.s1Title">Extract & Ingest</div>
+                  <div class="dag-meta">Python · REST APIs · CSV</div>
+                </div>
+                <span class="dag-pill">RAW</span>
+              </div>
+              <div class="dag-connector" aria-hidden="true">
+                <span class="dag-pulse"></span>
+              </div>
+            </div>
+
+            <div class="dag-stage">
+              <div class="dag-node">
+                <span class="dag-index">02</span>
+                <div class="dag-content">
+                  <div class="dag-title" data-i18n="dag.s2Title">Clean & Model Layers</div>
+                  <div class="dag-meta">PostgreSQL · SQLAlchemy · Pandas</div>
+                </div>
+                <span class="dag-pill">STAGING</span>
+              </div>
+              <div class="dag-connector" aria-hidden="true">
+                <span class="dag-pulse delay-1"></span>
+              </div>
+            </div>
+
+            <div class="dag-stage">
+              <div class="dag-node">
+                <span class="dag-index">03</span>
+                <div class="dag-content">
+                  <div class="dag-title" data-i18n="dag.s3Title">Orchestrate & Test</div>
+                  <div class="dag-meta">Airflow · Docker · Pytest · CI</div>
+                </div>
+                <span class="dag-pill">VALIDATE</span>
+              </div>
+              <div class="dag-connector" aria-hidden="true">
+                <span class="dag-pulse delay-2"></span>
+              </div>
+            </div>
+
+            <div class="dag-stage">
+              <div class="dag-node is-output">
+                <span class="dag-index">04</span>
+                <div class="dag-content">
+                  <div class="dag-title" data-i18n="dag.s4Title">Analytics & ML Ready</div>
+                  <div class="dag-meta">Aggregated Views · Modeling</div>
+                </div>
+                <span class="dag-pill is-ready">SERVE</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pipeline-footer">
+            <span><span class="foot-dot" aria-hidden="true"></span>Ho Chi Minh City, VN</span>
+            <span>python · sql · postgres</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker" data-i18n="about.kicker">01 / ABOUT</span>
+          <h2 class="section-title" data-i18n="about.title">
+            Turning raw datasets into reliable, well-structured data systems.
+          </h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-text reveal">
+            <p data-i18n="about.p1">
+              I'm a final-year Data Science student at <strong>Saigon University (SGU)</strong> in Ho Chi Minh City, with a strong focus on Data Engineering and Analytics.
+            </p>
+            <p data-i18n="about.p2">
+              I enjoy building practical end-to-end ETL workflows — ingesting financial and operational datasets, structuring layered PostgreSQL schemas (<code>raw</code> → <code>staging</code> → <code>analytics</code>), validating outputs with automated tests, and preparing clean tables for BI and machine learning.
+            </p>
+          </div>
+
+          <div class="about-highlights reveal">
+            <div class="metric-card">
+              <span class="metric-label" data-i18n="about.m1Label">Education</span>
+              <span class="metric-value" data-i18n="about.m1Value">Data Science · SGU</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-label" data-i18n="about.m2Label">Focus</span>
+              <span class="metric-value" data-i18n="about.m2Value">Data Engineering & Analytics</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-label" data-i18n="about.m3Label">Location</span>
+              <span class="metric-value" data-i18n="about.m3Value">Ho Chi Minh City, VN</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-label" data-i18n="about.m4Label">Core Pattern</span>
+              <span class="metric-value">raw → staging → analytics</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills / Toolkit Section -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker" data-i18n="skills.kicker">02 / TOOLKIT</span>
+          <h2 class="section-title" data-i18n="skills.title">
+            Technologies & tools I work with
+          </h2>
+        </div>
+
+        <div class="skills-grid">
+          <article class="skill-card reveal">
+            <div class="skill-card-head">
+              <span class="skill-icon" aria-hidden="true">{ }</span>
+              <h3 data-i18n="skills.g1Title">Languages</h3>
+            </div>
+            <p class="skill-desc" data-i18n="skills.g1Desc">
+              Core programming and query languages for ingestion pipelines, transformations, and problem solving.
+            </p>
+            <ul class="tag-list">
+              <li>Python</li>
+              <li>SQL</li>
+              <li>Java</li>
+              <li>C++</li>
+            </ul>
+          </article>
+
+          <article class="skill-card reveal">
+            <div class="skill-card-head">
+              <span class="skill-icon" aria-hidden="true">◈</span>
+              <h3 data-i18n="skills.g2Title">Databases & Data Engineering</h3>
+            </div>
+            <p class="skill-desc" data-i18n="skills.g2Desc">
+              Relational storage, layered SQL modeling, batch orchestration, and containerized workflows.
+            </p>
+            <ul class="tag-list">
+              <li>PostgreSQL</li>
+              <li>MySQL</li>
+              <li>SQL Server</li>
+              <li>Apache Airflow</li>
+              <li>Docker</li>
+              <li>SQLAlchemy</li>
+            </ul>
+          </article>
+
+          <article class="skill-card reveal">
+            <div class="skill-card-head">
+              <span class="skill-icon" aria-hidden="true">⟐</span>
+              <h3 data-i18n="skills.g3Title">Analytics & Machine Learning</h3>
+            </div>
+            <p class="skill-desc" data-i18n="skills.g3Desc">
+              Exploratory analysis, feature engineering, gradient boosting models, and interactive explainability.
+            </p>
+            <ul class="tag-list">
+              <li>Pandas</li>
+              <li>NumPy</li>
+              <li>Scikit-learn</li>
+              <li>CatBoost</li>
+              <li>Streamlit</li>
+              <li>Jupyter</li>
+            </ul>
+          </article>
+
+          <article class="skill-card reveal">
+            <div class="skill-card-head">
+              <span class="skill-icon" aria-hidden="true">⌘</span>
+              <h3 data-i18n="skills.g4Title">Testing & Automation</h3>
+            </div>
+            <p class="skill-desc" data-i18n="skills.g4Desc">
+              Automated testing, continuous integration, version control, and reproducible local environments.
+            </p>
+            <ul class="tag-list">
+              <li>Pytest</li>
+              <li>Git & GitHub</li>
+              <li>GitHub Actions</li>
+              <li>Docker Compose</li>
+              <li>VS Code</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-head-row reveal">
+          <div class="section-head">
+            <span class="section-kicker" data-i18n="projects.kicker">03 / PROJECTS</span>
+            <h2 class="section-title" data-i18n="projects.title">
+              Selected Projects
+            </h2>
+          </div>
+          <a
+            href="https://github.com/ntthach-hub?tab=repositories"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-link"
+          >
+            <span data-i18n="projects.allGithub">All repositories on GitHub</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <!-- Rendered by script.js -->
+        <div class="projects-grid" id="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section section-contact" id="contact">
+      <div class="container">
+        <div class="contact-box reveal">
+          <div class="contact-copy">
+            <span class="section-kicker" data-i18n="contact.kicker">04 / CONNECT</span>
+            <h2 class="section-title" data-i18n="contact.title">
+              Let's connect.
+            </h2>
+            <p class="contact-desc" data-i18n="contact.desc">
+              Open to Data Engineering & Analytics opportunities, project collaborations, and connecting with engineers in the data community.
+            </p>
+          </div>
+
+          <div class="contact-links">
+            <a
+              href="https://github.com/ntthach-hub"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="contact-card"
+            >
+              <div class="contact-card-left">
+                <svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"
+                  />
+                </svg>
+                <div>
+                  <div class="contact-platform">GitHub</div>
+                  <div class="contact-handle">@ntthach-hub</div>
+                </div>
+              </div>
+              <span class="contact-arrow" aria-hidden="true">↗</span>
+            </a>
+
+            <a
+              href="https://www.linkedin.com/in/thao-thach-715667314/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="contact-card"
+            >
+              <div class="contact-card-left">
+                <svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"
+                  />
+                </svg>
+                <div>
+                  <div class="contact-platform">LinkedIn</div>
+                  <div class="contact-handle">Thao Thach</div>
+                </div>
+              </div>
+              <span class="contact-arrow" aria-hidden="true">↗</span>
+            </a>
+
+            <a
+              href="https://x.com/lars25990906"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="contact-card"
+            >
+              <div class="contact-card-left">
+                <svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"
+                  />
+                </svg>
+                <div>
+                  <div class="contact-platform">X (Twitter)</div>
+                  <div class="contact-handle">@lars25990906</div>
+                </div>
+              </div>
+              <span class="contact-arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>
+        <span>© <span id="year">2026</span> Thach Ngoc Thao</span>
+        <span class="dot-sep" aria-hidden="true">·</span>
+        <span data-i18n="footer.hosted">Hosted on GitHub Pages</span>
+      </p>
+      <a href="#top" class="back-top" data-i18n="footer.top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>
